@@ -26,16 +26,16 @@ A **Windhawk mod** that embeds a frosted glass media player directly inside the 
   - Smooth hover brighten and expansion (`364px`) revealing `Previous`, `Play/Pause`, `Next`, `•••`, `Lyrics`, and `Apps` controls. Buttons on the pill remain clickable even while the popup card is open (`OverlayInputPassThroughElement`).
   - Concentric `22×22` circular album art, crisp `Segoe UI Variable Text` typography, and a GPU-composited hairline progress bar.
 - **Floating vertical glass popup**
-  - **Now Playing:** Rounded album art, monochrome seek slider with timestamps, aligned Shuffle/Prev/Play-Pause/Next/Repeat buttons (with `Repeat One` support), and a live mini-lyric line.
-  - **Lyrics:** Time-synced lyrics from [LRCLIB](https://lrclib.net) with automatic fallback search, optional **Prefer Latin / Romanized lyrics** toggle (`preferLatinLyrics`, off by default), timestamp-overrun filtering for mismatched uploads, click-to-seek lines, auto-scroll, subtle opacity/scale highlight transitions, and configurable timing offset.
+  - **Now Playing:** Rounded album art with a softly blurred Ambient Mode halo behind the artwork (keeping the taskbar pill strictly monochrome), monochrome seek slider with preview-while-dragging coalesced seeking and timestamps, aligned Shuffle/Prev/Play-Pause/Next/Repeat buttons (with `Repeat One` support), automatic `-10s / +10s` fallback when an app disables track skip (e.g. standalone YouTube tabs in Chrome), dimming with dynamic hover tooltips for unsupported controls, and a live mini-lyric line.
+  - **Lyrics:** Time-synced lyrics from [LRCLIB](https://lrclib.net) with automatic fallback search, variant-mismatch scoring (e.g. Remix/Reprise/Lofi/Live vs original), timestamp-overrun filtering for mismatched uploads, optional **Prefer Latin / Romanized lyrics** toggle (`preferLatinLyrics`, off by default), click-to-seek lines synced immediately with playback, auto-scroll, subtle opacity/scale highlight transitions, and configurable timing offset.
   - **Apps:** Switch active playback control between media sessions.
 - **Event-driven & lightweight**
   - Subscribes to Windows SMTC change events instead of polling every media app.
   - Runs its UI progress timer (`250ms`) only while media is playing or while the popup card is open.
 - **Universal media support**
-  - Works with Spotify, Apple Music, Chrome, Edge, Brave, Firefox, VLC, Windows Media Player, and any app reporting to Windows SMTC.
+  - Works with Spotify, Apple Music (with `"Artist — Album"` metadata cleanup and unsupported-seek tooltips), Chrome, Edge, Brave, Firefox, VLC, Windows Media Player, and any app reporting to Windows SMTC.
 - **Taskbar & theme friendly**
-  - Strictly targets `Taskbar.TaskbarFrame`'s `RootGrid` (explicitly skipping `SystemTrayFrameGrid` and notification icons).
+  - Strictly targets `Taskbar.TaskbarFrame`'s `RootGrid` (explicitly skipping `SystemTrayFrameGrid` and notification icons) on both primary (`Shell_TrayWnd`) and secondary monitor (`Shell_SecondaryTrayWnd`) taskbars.
   - Defaults to the **Right** edge (clear of Windows Widgets on centered taskbars, switchable to **Left**) with a `0–2000 px` auto-clamped margin and edge-aligned auto-flipping popup.
   - Auto-hides natively with the taskbar and pairs cleanly with [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB).
   - Built for Windows 11 (24H2–26H2 / build `26300`).
@@ -66,7 +66,7 @@ A **Windhawk mod** that embeds a frosted glass media player directly inside the 
 
 **Fetch synced lyrics from LRCLIB** is **on by default** and can be turned off in settings. Requests are sent **only when the popup card is opened** (and on subsequent track changes while it stays open).
 
-When triggered, the mod sends outbound HTTPS GET requests to `https://lrclib.net` (first `/api/get`, then up to two `/api/search` fallbacks if no preferred synced lyrics are found, or when **Prefer Latin / Romanized lyrics** is turned on and `/api/get` returns non-Latin script — up to **3 requests per track**) containing the **cleaned track title**, **first artist**, and **track duration in seconds**, with `User-Agent: VisionGlassTaskbarPlayer/3.3`. Because SMTC reports any active media session, opening the card while a browser video/tab is active sends that session's reported title. Only `syncedLyrics` / `plainLyrics` are displayed as text; no telemetry or credentials are transmitted.
+When triggered, the mod sends outbound HTTPS GET requests to `https://lrclib.net` (first `/api/get`, then up to two `/api/search` fallbacks if no matching synced lyrics are found, if `/api/get` returns a variant mismatch or timestamps past track duration, or when **Prefer Latin / Romanized lyrics** is turned on and `/api/get` returns non-Latin script — up to **3 requests per track**) containing the **cleaned track title**, **first artist**, and **track duration in seconds**, with `User-Agent: VisionGlassTaskbarPlayer/3.3`. Because SMTC reports any active media session, opening the card while a browser video/tab is active sends that session's reported title. Only `syncedLyrics` / `plainLyrics` are displayed as text; no telemetry or credentials are transmitted.
 
 ## License
 
