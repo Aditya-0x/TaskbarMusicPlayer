@@ -30,8 +30,8 @@ A **Windhawk mod** that embeds a frosted glass media player directly inside the 
   - **Lyrics:** Time-synced lyrics from [LRCLIB](https://lrclib.net) with automatic fallback search, variant-mismatch scoring (e.g. Remix/Reprise/Lofi/Live vs original), timestamp-overrun filtering for mismatched uploads, optional **Prefer Latin / Romanized lyrics** toggle (`preferLatinLyrics`, off by default), click-to-seek lines synced immediately with playback, auto-scroll, subtle opacity/scale highlight transitions, and configurable timing offset.
   - **Apps:** Switch active playback control between media sessions.
 - **Event-driven & lightweight**
-  - Subscribes to Windows SMTC change events instead of polling every media app.
-  - Runs its UI progress timer (`250ms`) only while media is playing or while the popup card is open.
+  - Subscribes to Windows SMTC change events across active media sessions (auto-switching when another app starts playing while a paused app was selected, keeping **Apps** markers live) instead of polling.
+  - Runs its UI progress timer (`100ms`) only while media is playing or while the popup card is open.
 - **Universal media support**
   - Works with Spotify, Apple Music (with `"Artist — Album"` metadata cleanup and unsupported-seek tooltips), Chrome, Edge, Brave, Firefox, VLC, Windows Media Player, and any app reporting to Windows SMTC.
 - **Taskbar & theme friendly**
