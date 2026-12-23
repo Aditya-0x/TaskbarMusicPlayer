@@ -31,7 +31,7 @@ A **Windhawk mod** that embeds a frosted glass media player directly inside the 
   - **Apps:** Switch active playback control between media sessions.
 - **Event-driven & lightweight**
   - Subscribes to Windows SMTC change events across active media sessions (auto-switching when another app starts playing while a paused app was selected, keeping **Apps** markers live) instead of polling.
-  - Runs its UI progress timer (`100ms`) only while media is playing or while the popup card is open.
+  - Runs its UI progress timer only while media is playing or while the popup card is open (`100ms` while open, `500ms` while closed).
 - **Universal media support**
   - Works with Spotify, Apple Music (with `"Artist — Album"` metadata cleanup and unsupported-seek tooltips), Chrome, Edge, Brave, Firefox, VLC, Windows Media Player, and any app reporting to Windows SMTC.
 - **Taskbar & theme friendly**
@@ -66,7 +66,7 @@ A **Windhawk mod** that embeds a frosted glass media player directly inside the 
 
 **Fetch synced lyrics from LRCLIB** is **on by default** and can be turned off in settings. Requests are sent **only when the popup card is opened** (and on subsequent track changes while it stays open).
 
-When triggered, the mod sends outbound HTTPS GET requests to `https://lrclib.net` (first `/api/get`, then up to two `/api/search` fallbacks if no matching synced lyrics are found, if `/api/get` returns a variant mismatch or timestamps past track duration, or when **Prefer Latin / Romanized lyrics** is turned on and `/api/get` returns non-Latin script — up to **3 requests per track**) containing the **cleaned track title**, **first artist**, and **track duration in seconds**, with `User-Agent: VisionGlassTaskbarPlayer/3.3`. Because SMTC reports any active media session, opening the card while a browser video/tab is active sends that session's reported title. Only `syncedLyrics` / `plainLyrics` are displayed as text; no telemetry or credentials are transmitted.
+When triggered, the mod sends outbound HTTPS GET requests to `https://lrclib.net` over a reused keep-alive connection (first `/api/get`, then up to two `/api/search` fallbacks if no matching synced lyrics are found, if `/api/get` returns a variant mismatch or timestamps past track duration, or when **Prefer Latin / Romanized lyrics** is turned on and `/api/get` returns non-Latin script — up to **3 lookups per track**, each retried once if the cached connection drops) containing the **cleaned track title**, **first artist**, and **track duration in seconds**, with `User-Agent: VisionGlassTaskbarPlayer/3.3`. Because SMTC reports any active media session, opening the card while a browser video/tab is active sends that session's reported title. Only `syncedLyrics` / `plainLyrics` are displayed as text; no telemetry or credentials are transmitted.
 
 ## License
 
